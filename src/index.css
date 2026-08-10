@@ -745,7 +745,7 @@ body {
 
   .player-dock {
     width: 92%;
-    bottom: 40px;
+    bottom: 80px; /* Raised from 40px */
   }
 
   .playlist-drawer {
@@ -754,7 +754,11 @@ body {
   }
 
   .playlist-drawer.open {
-    bottom: 156px; /* Positioned directly above the player dock */
+    bottom: 196px; /* Positioned directly above the raised player dock (80px bottom + 100px height + 16px gap) */
+  }
+
+  .bg-container::before {
+    background-position: center 30%; /* Adjust background position for tablet view */
   }
 }
 
@@ -776,7 +780,7 @@ body {
   /* Mobile 2-Row Grid Layout for Player */
   .player-dock {
     width: 94%;
-    bottom: 20px;
+    bottom: 50px; /* Raised from 20px */
     padding: 12px 16px;
     border-radius: 24px;
   }
@@ -859,7 +863,11 @@ body {
   }
 
   .playlist-drawer.open {
-    bottom: 156px; /* Align precisely above mobile player dock */
+    bottom: 186px; /* Align precisely above mobile player dock (50px bottom + 124px height + 12px gap) */
+  }
+
+  .bg-container::before {
+    background-position: center 25%; /* Adjust background position for mobile portrait view */
   }
 }
 
