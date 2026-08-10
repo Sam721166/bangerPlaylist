@@ -763,6 +763,12 @@ body {
 }
 
 @media (max-width: 480px) {
+  /* Mobile-specific background image */
+  .bg-container::before {
+    background-image: url('/background-mobile.jpg');
+    background-position: center center;
+  }
+
   .app-header {
     padding: 12px 16px;
   }
