@@ -740,60 +740,126 @@ body {
    ========================================================================== */
 @media (max-width: 768px) {
   .app-header {
-    padding: 16px 20px;
-  }
-  .header-right {
-    display: none; /* Make space for mobile views */
+    padding: 16px 24px;
   }
 
   .player-dock {
     width: 92%;
-    bottom: 40px; /* Raised on mobile */
-    padding: 14px 18px; /* Bigger mobile padding */
-  }
-
-  .player-inner {
-    height: auto;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .player-left {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .player-center {
-    width: 100%;
-    justify-content: space-between;
-    margin: 4px 0;
-  }
-
-  .player-right {
-    width: 100%;
-    justify-content: flex-end;
-  }
-
-  .volume-container {
-    display: none;
+    bottom: 40px;
   }
 
   .playlist-drawer {
     width: 92%;
+    max-width: 480px;
   }
+
   .playlist-drawer.open {
-    bottom: 260px; /* Adjusted for mobile view above player */
+    bottom: 156px; /* Positioned directly above the player dock */
   }
 }
 
 @media (max-width: 480px) {
   .app-header {
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
+    padding: 12px 16px;
   }
+  
   .digital-clock {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .header-link {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  /* Mobile 2-Row Grid Layout for Player */
+  .player-dock {
+    width: 94%;
+    bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 24px;
+  }
+
+  .player-inner {
+    display: grid;
+    grid-template-areas:
+      "left right"
+      "center center";
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    height: auto;
+  }
+
+  .player-left {
+    grid-area: left;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .player-right {
+    grid-area: right;
+    width: auto;
+    justify-content: flex-end;
+  }
+
+  .player-center {
+    grid-area: center;
+    width: 100%;
+    margin: 4px 0 0 0;
+    justify-content: space-between; /* Space out controls and time display */
+  }
+
+  /* Optimize elements for smaller screens */
+  .thumbnail-wrapper {
+    width: 46px;
+    height: 46px;
+  }
+
+  .song-title {
+    font-size: 0.82rem;
+  }
+
+  .song-artist {
+    font-size: 0.7rem;
+  }
+
+  .control-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .play-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .play-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Hide volume slider range input on mobile, keep only mute button */
+  .volume-slider-wrapper {
+    display: none !important;
+  }
+  
+  .volume-container:hover .volume-slider-wrapper {
+    width: 0 !important;
+  }
+
+  /* Playlist Drawer above mobile player */
+  .playlist-drawer {
+    width: 94%;
+    height: 240px;
+    bottom: -300px;
+    border-radius: 20px 20px 0 0;
+    padding: 16px;
+  }
+
+  .playlist-drawer.open {
+    bottom: 156px; /* Align precisely above mobile player dock */
   }
 }
 
